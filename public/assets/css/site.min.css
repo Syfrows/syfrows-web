@@ -832,3 +832,21 @@ html{scroll-behavior:auto!important}
 .sy-qual .sy-field-err,
 .sy-field-err{font-size:13px;line-height:1.4;color:#d93025!important;margin:6px 0 0}
 .sy-choices + .sy-field-err{margin-top:10px}
+
+/* ---- WhatsApp button ----------------------------------------------------
+   Below 992 the button is pinned to a 46px square, but the rule that hides
+   its "Let's Chat" label only runs below 768. Between those two the label
+   is still drawn inside a 46px circle and spills out of it. The label is
+   hidden across the whole range so the circle is a circle, and on a phone,
+   where the page is laid out at 980 and then shrunk, the button is sized
+   up and keeps its label so it is still big enough to hit. */
+@media (max-width: 991.98px) {
+  .sy-chat span { display: none; }
+}
+@media (pointer: coarse) and (max-device-width: 500px) {
+  .sy-chat { width: auto !important; height: auto !important;
+    padding: 26px 34px !important; font-size: 30px !important;
+    gap: 14px !important; right: 24px !important; bottom: 24px !important; }
+  .sy-chat i { font-size: 44px !important; }
+  .sy-chat span { display: inline !important; }
+}
