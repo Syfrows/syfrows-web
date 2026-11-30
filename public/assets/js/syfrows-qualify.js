@@ -59,22 +59,105 @@
       if (first && i > 0) first.focus({ preventScroll: true });
     }
 
+    /* A red outline on its own told the visitor that something was wrong but
+       not what, so a form with a mistyped email simply appeared to do nothing
+       when the button was pressed. Every invalid field now says what it wants,
+       and the first one is focused and scrolled to. */
+    function msgFor(el) {
+      if (el.validity.valueMissing) {
+        if (el.type === 'email') return 'Please enter your work email.';
+        if (el.type === 'url') return 'Please enter your company website.';
+        return 'Please fill this in.';
+      }
+      if (el.type === 'email') {
+        return 'That does not look like an email address. It needs an @ and a domain, like you@company.com.';
+      }
+      if (el.type === 'url') {
+        return 'Please enter the full web address, for example https://example.com.';
+      }
+      return 'Please check this.';
+    }
+
+    function setErr(el, text) {
+      var grp = el.closest('.form-grp') || el.parentNode;
+      var p = grp.querySelector('.sy-field-err');
+      if (!text) {
+        el.classList.remove('is-bad');
+        el.removeAttribute('aria-invalid');
+        if (p) p.parentNode.removeChild(p);
+        return;
+      }
+      el.classList.add('is-bad');
+      el.setAttribute('aria-invalid', 'true');
+      if (!p) {
+        p = document.createElement('p');
+        p.className = 'sy-field-err';
+        p.setAttribute('role', 'alert');
+        grp.appendChild(p);
+      }
+      p.textContent = text;
+    }
+
+    function setGroupErr(wrap, text) {
+      var p = wrap.nextElementSibling;
+      if (!p || !p.classList || !p.classList.contains('sy-field-err')) p = null;
+      if (!text) {
+        if (p) p.parentNode.removeChild(p);
+        return;
+      }
+      if (!p) {
+        p = document.createElement('p');
+        p.className = 'sy-field-err';
+        p.setAttribute('role', 'alert');
+        wrap.parentNode.insertBefore(p, wrap.nextSibling);
+      }
+      p.textContent = text;
+    }
+
     function valid(step) {
-      var ok = true;
+      var bad = null;
       step.querySelectorAll('[required]').forEach(function (el) {
         if (el.type === 'radio') {
           var group = step.querySelectorAll('input[name="' + el.name + '"]');
           var any = [].slice.call(group).some(function (r) { return r.checked; });
-          if (!any) ok = false;
-          group[0].closest('.sy-choices').classList.toggle('is-bad', !any);
+          var wrap = group[0].closest('.sy-choices');
+          wrap.classList.toggle('is-bad', !any);
+          setGroupErr(wrap, any ? '' : 'Please pick one of these.');
+          if (!any && !bad) bad = group[0];
         } else if (!el.checkValidity()) {
-          ok = false; el.classList.add('is-bad');
+          setErr(el, msgFor(el));
+          if (!bad) bad = el;
         } else {
-          el.classList.remove('is-bad');
+          setErr(el, '');
         }
       });
-      return ok;
+      if (bad) {
+        var box = bad.getBoundingClientRect();
+        if (box.top < 120 || box.bottom > (window.innerHeight || 0) - 40) {
+          bad.scrollIntoView({ block: 'center' });
+        }
+        try { bad.focus({ preventScroll: true }); } catch (e) {}
+      }
+      return !bad;
     }
+
+    /* Clear a field's complaint the moment it is put right, rather than
+       leaving it red until the button is pressed again. */
+    form.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el.classList && el.classList.contains('is-bad') && el.checkValidity()) setErr(el, '');
+    });
+
+    /* People type their domain without a scheme and the url field then
+       refuses it. Adding https:// for them is kinder than explaining it. */
+    form.addEventListener('blur', function (e) {
+      var el = e.target;
+      if (!el || el.type !== 'url') return;
+      var v = el.value.trim();
+      if (!v || /^[a-z][a-z0-9+.-]*:\/\//i.test(v)) return;
+      el.value = 'https://' + v.replace(/^\/+/, '');
+      if (el.checkValidity()) setErr(el, '');
+    }, true);
 
     form.addEventListener('click', function (e) {
       var next = e.target.closest('.sy-next');
@@ -90,7 +173,7 @@
     form.addEventListener('change', function (e) {
       if (e.target.type === 'radio') {
         var wrap = e.target.closest('.sy-choices');
-        if (wrap) wrap.classList.remove('is-bad');
+        if (wrap) { wrap.classList.remove('is-bad'); setGroupErr(wrap, ''); }
       }
     });
 
