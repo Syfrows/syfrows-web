@@ -3237,3 +3237,64 @@ html{scroll-behavior:auto!important}
      single class, so the same shape is used here. */
   .slider-area, .breadcrumb-area, .breadcrumb-area.pt-175 { padding-top: 200px; }
 }
+
+/* ---- Tap targets on a phone --------------------------------------------
+   The page is laid out at 980px and the phone shrinks it to roughly four
+   tenths, so a 46px control arrives as an 18pt one: under half the 44pt
+   that a finger needs. The controls that matter are scaled here so they
+   survive the shrink, and the block is limited to coarse pointers on
+   small devices so tablets and desktops keep the designed sizes. */
+@media (pointer: coarse) and (max-device-width: 500px) {
+  .btn, .sy-btn-ghost, button.btn, input[type="submit"] {
+    font-size: 34px !important; padding: 26px 44px !important;
+    min-height: 112px !important; display: inline-flex !important;
+    align-items: center !important; justify-content: center !important; }
+
+  /* The WhatsApp button was pinned to a 46px square while its label was
+     still showing, so the text spilled out of the circle. It goes back to
+     being a pill, sized by its own padding. */
+  .sy-chat { width: auto !important; height: auto !important;
+    padding: 29px 36px !important; font-size: 32px !important;
+    gap: 16px !important; right: 26px !important; bottom: 26px !important; }
+  .sy-chat i { font-size: 46px !important; }
+  .sy-chat span { display: inline !important; }
+
+  .scroll-top { width: 112px !important; height: 112px !important;
+    line-height: 112px !important; font-size: 40px !important;
+    right: 30px !important; }
+
+  /* Inside a three-column card the full size wraps "Learn More" onto two
+     lines, so it keeps a smaller size and is held on one line. */
+  .link-btn { font-size: 25px !important; padding: 18px 0 !important;
+    display: inline-block !important; white-space: nowrap !important; }
+  .mobile-nav-toggler { font-size: 52px !important; }
+  /* The header button sits beside the logo, so it is held below the size
+     used for the page's own calls to action or it swamps the bar. */
+  .hdr-book .btn, .header-btn .btn { font-size: 26px !important;
+    padding: 18px 30px !important; min-height: 86px !important; }
+  .sy-mnav a, .navigation > li > a { font-size: 30px !important;
+    padding-top: 26px !important; padding-bottom: 26px !important; }
+  /* Tapping an email address or phone number is the whole point of the
+     contact page, so those rows are sized like actions. */
+  .contact-info-item .content a, .contact-info-item .content p a {
+    font-size: 30px !important; padding: 16px 0 !important;
+    display: inline-block !important; }
+  .swiper-pagination-bullet { width: 34px !important; height: 34px !important;
+    margin: 0 12px !important; }
+
+  .form-grp input, .form-grp textarea, .form-grp select,
+  .sy-qual input, .sy-qual textarea, label.sy-choice {
+    font-size: 30px !important; min-height: 96px !important; }
+  .sy-qual .sy-choice { padding: 24px 28px !important; }
+
+  /* Footer and secondary links are not primary actions, so they are taken
+     to a comfortable size rather than the full 44pt, which would make the
+     footer several screens tall. The social icons are circles people do
+     aim at, so those get the full size. */
+  .fw-link ul li a, .footer-about ul li a, .footer-contact a,
+  .legal-links a { font-size: 30px !important; padding: 20px 0 !important;
+    display: inline-block !important; }
+  .footer-social ul li a, .social-links ul li a {
+    width: 100px !important; height: 100px !important;
+    line-height: 100px !important; font-size: 38px !important; }
+}
