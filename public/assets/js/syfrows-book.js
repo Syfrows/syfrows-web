@@ -12,15 +12,23 @@
   var BOOKING_URL = 'https://meetings-na2.hubspot.com/syfrows-digital-services-agency';
   var loaded = false;
   var finished = false;
+  /* The site's scripts run after window load, so the iframe has usually
+     finished loading before this listener exists and its load event is
+     missed. On its own that made the timer below hide a calendar that was
+     working perfectly. Any message from HubSpot proves the embed is alive,
+     so that counts as loaded too. */
+  var alive = false;
 
   frame.addEventListener('load', function () { loaded = true; });
 
   function fallback() {
-    if (loaded || finished || embed.hidden) return;
-    frame.style.display = 'none';
+    if (loaded || alive || finished || embed.hidden) return;
+    /* The calendar is left on screen. Hiding it was costing real bookings
+       whenever this timer misjudged a working embed, and an empty frame
+       beside this note costs nothing when it really has failed. */
     var box = document.createElement('div');
     box.className = 'sy-book-fallback';
-    box.innerHTML = '<p>The booking calendar could not load here, which is usually a browser extension or network filter.</p>' +
+    box.innerHTML = '<p>Calendar slow to appear? That is usually a browser extension or network filter.</p>' +
       '<p><a class="btn" href="' + BOOKING_URL + '" target="_blank" rel="noopener">Open the booking page <span></span></a></p>' +
       '<p class="sy-book-alt">Or email <a href="mailto:info@syfrows.com">info@syfrows.com</a> and we will send you times.</p>';
     embed.appendChild(box);
@@ -73,6 +81,7 @@
     var host;
     try { host = new URL(e.origin).hostname; } catch (err) { return; }
     if (!/(^|\.)hubspot\.com$/.test(host) && !/(^|\.)hsappstatic\.net$/.test(host)) return;
+    alive = true;
 
     var d = e.data;
     if (!d) return;
