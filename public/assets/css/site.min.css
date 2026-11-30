@@ -832,3 +832,13 @@ html{scroll-behavior:auto!important}
 .sy-qual .sy-field-err,
 .sy-field-err{font-size:13px;line-height:1.4;color:#d93025!important;margin:6px 0 0}
 .sy-choices + .sy-field-err{margin-top:10px}
+
+/* ---- Tablet header clearance -------------------------------------------
+   The header sits absolutely over the hero. Between 768 and 991 it is tall
+   enough to cover the top of the illustration, which it has been doing on
+   iPads, so the hero starts below it. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* The theme writes this as .breadcrumb-area.pt-175, which outranks a
+     single class, so the same shape is used here. */
+  .slider-area, .breadcrumb-area, .breadcrumb-area.pt-175 { padding-top: 200px; }
+}
