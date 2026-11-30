@@ -825,3 +825,10 @@ html{scroll-behavior:auto!important}
   .mb-60, .mb-50, .mb-45 { margin-bottom: 26px !important; }
   .mt-60, .mt-50, .mt-45 { margin-top: 26px !important; }
 }
+
+/* The qualification form says what each field wants, right under it. The
+   theme paints paragraph copy grey through a rule this would otherwise lose
+   to, and a warning that is not red does not read as a warning. */
+.sy-qual .sy-field-err,
+.sy-field-err{font-size:13px;line-height:1.4;color:#d93025!important;margin:6px 0 0}
+.sy-choices + .sy-field-err{margin-top:10px}
