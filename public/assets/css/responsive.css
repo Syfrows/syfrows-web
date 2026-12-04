@@ -3249,3 +3249,15 @@ html{scroll-behavior:auto!important}
   .sy-chat i { font-size: 44px !important; }
   .sy-chat span { display: inline !important; }
 }
+
+/* ---- Page title clearance under the two-row header ----------------------
+   Below 992px the header grows a second nav row (.sy-mnav), so .menu-area
+   runs to 139px instead of 101px, while .breadcrumb-area.pt-175 keeps its
+   110px top padding. The result was the header sitting 29px over the page
+   title on every inner page, at 980px (the forced desktop-site width on
+   phones) and on real tablets at 834 and 768. 168px restores the same 29px
+   breathing gap the desktop layout has. Home is unaffected: its hero title
+   starts at 525px and never met the header. */
+@media (max-width: 991.98px) {
+  .breadcrumb-area.pt-175 { padding-top: 168px; }
+}
