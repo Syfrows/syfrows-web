@@ -924,3 +924,5 @@ main p,.agency-content p,.counter-content .info,.success-content p{text-transfor
  .footer-newsletter input[type=email]{flex:1 1 100%}
 }
 @media (max-width:767.98px){.sy-cta-actions .sy-btn-ghost{width:100%}}
+/* Desktop menu: three dropdowns plus About Us and Blog fit on one line beside the button on laptop widths. */
+@media (min-width:992px) and (max-width:1399.98px){.navbar-wrap>ul>li>a{padding-left:10px!important;padding-right:10px!important;font-size:15px}.navbar-wrap>ul>li.menu-item-has-children>a::after{margin-left:6px}}
