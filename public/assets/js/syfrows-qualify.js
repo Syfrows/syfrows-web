@@ -189,6 +189,8 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { if (k !== 'website_url_confirm') data[k] = v; });
       data._subject = 'Qualified enquiry: ' + (data.goal || 'Syfrows');
+      if (data.email) data._replyto = data.email;
+      data._cc = 'info@syfrows.com';
       var chosen = form.querySelector('input[name=budget]:checked');
       var high = chosen && chosen.getAttribute('data-tier') === 'high';
 

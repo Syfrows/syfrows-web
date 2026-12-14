@@ -85,6 +85,9 @@
       data.form_type = isNewsletter ? "Newsletter" : "Enquiry";
       data.page = location.href;
       if (data.email) data._replyto = data.email;
+      /* A copy to info@ as well, so an enquiry that lands in Gmail spam or
+         is missed there is still in the business inbox. */
+      data._cc = "info@syfrows.com";
       if (btn) btn.disabled = true;
       message(form, "Sending...", true);
 
