@@ -59,6 +59,8 @@
 
   function fallback() {
     if (loaded || alive || finished || embed.hidden) return;
+    /* Still behind the budget question: check again once it is showing. */
+    if (embed.style.display === 'none') { setTimeout(fallback, 12000); return; }
     /* The calendar is left on screen. Hiding it was costing real bookings
        whenever this timer misjudged a working embed, and an empty frame
        beside this note costs nothing when it really has failed. */
