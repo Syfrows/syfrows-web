@@ -1,6 +1,6 @@
 /* Syfrows: three-step lead qualification.
    Step 1 goal, step 2 company and revenue, step 3 budget and contact.
-   A budget of $3,000 or more lands on the booking screen; anything lower
+   A budget of $5,000 or more lands on the booking screen; anything lower
    gets a polite audit-by-email reply instead. Submissions go through the
    syfrows-form-verify Worker, which checks the Cloudflare Turnstile token
    before forwarding to FormSubmit. A honeypot drops bot fills.
@@ -238,7 +238,7 @@
           done.innerHTML = '<h3>Thanks, ' + (data.name || '').split(' ')[0] +
             '. Pick a time that suits you.</h3><p>We have your details. Choose a slot and we will come to the call having looked at ' +
             (data.company_website || 'your site') + '.</p>' +
-            '<p><a class="btn" href="' + booking + '">Choose a time <span></span></a></p>';
+            '<p><a class="btn" href="' + booking + '?q=1">Choose a time <span></span></a></p>';
           track('book_call_click', { source: 'qualify_form' });
         } else {
           done.innerHTML = '<h3>Thanks, ' + (data.name || '').split(' ')[0] + '.</h3>' +

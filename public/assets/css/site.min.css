@@ -866,3 +866,13 @@ html{scroll-behavior:auto!important}
 @media (max-width: 991.98px) {
   .breadcrumb-area.pt-175 { padding-top: 168px; }
 }
+
+/* Budget and timeline choices on the contact form, and the budget question
+   before the booking calendar. */
+.sy-cf-group{border:0;margin:0 0 6px;padding:0;width:100%}
+.sy-cf-group legend{font-size:15px;font-weight:600;color:#111827;margin:0 0 10px;float:none;width:auto}
+.sf-next a,.sy-book-low a:not(.btn){color:var(--tg-primary-color);font-weight:600;text-decoration:underline}
+.sy-book-gate{max-width:640px;margin:0 auto 32px}
+.sy-book-gate-title{font-size:22px;text-align:center;margin-bottom:18px}
+.sy-book-low{text-align:center}
+.sy-book-low .sy-book-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}

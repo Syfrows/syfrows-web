@@ -27,6 +27,21 @@
     box.textContent = text;
   }
 
+  /* After an enquiry that gave a budget, point to the next step: a call for
+     projects of $5,000 and up, the free audit for smaller ones. */
+  function nextStep(form, budget) {
+    var p = form.querySelector(".sf-next");
+    if (!p) {
+      p = document.createElement("p");
+      p.className = "sf-next";
+      p.style.cssText = "margin:8px 0 0;width:100%";
+      form.appendChild(p);
+    }
+    p.innerHTML = /^Under/.test(budget) ?
+      'For smaller projects, the quickest start is our <a href="free-audit.html">free website and marketing audit</a>.' :
+      'Want to talk sooner? <a href="book-a-call.html?q=1">Pick a time for a call</a>.';
+  }
+
   /* Forms that own their own submit handling elsewhere. Without this, the
      catch-all below would bind a second handler to them, so one enquiry would
      send two emails and fire generate_lead twice. */
@@ -79,7 +94,8 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { if (k !== "website_url_confirm") data[k] = v; });
       delete data.access_key;
-      data._subject = isNewsletter ? "New newsletter subscriber - syfrows.com" : "New enquiry from syfrows.com";
+      data._subject = isNewsletter ? "New newsletter subscriber - syfrows.com" :
+        "New enquiry from syfrows.com" + (data.budget ? " (" + data.budget + ")" : "");
       data._template = "table";
       data._captcha = "false";
       data.form_type = isNewsletter ? "Newsletter" : "Enquiry";
@@ -100,6 +116,7 @@
         .then(function (res) {
           if (String(res.success) !== "true") throw new Error(res.message || "Failed");
           message(form, isNewsletter ? "Thanks! You're subscribed." : "Thanks! We'll get back to you within 24 hours.", true);
+          if (!isNewsletter && data.budget) nextStep(form, data.budget);
           form.reset();
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: isNewsletter ? "sign_up" : "generate_lead", form_type: data.form_type });

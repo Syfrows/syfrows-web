@@ -1,3 +1,39 @@
+/* Budget question before the calendar. Projects of $5,000 and up go straight
+   to the calendar; smaller ones are offered the free audit, with a way to
+   book anyway. Arriving with ?q=1 (from a form that already asked) skips it.
+   If this script never runs, the gate stays hidden and the calendar shows. */
+(function () {
+  var gate = document.getElementById('sy-book-gate');
+  var embed = document.getElementById('sy-book-embed');
+  if (!gate || !embed) return;
+  if (/[?&]q=1\b/.test(location.search)) return;
+  var low = gate.querySelector('.sy-book-low');
+  gate.hidden = false;
+  embed.style.display = 'none';
+  function track(name, params) {
+    try {
+      params = params || {};
+      if (typeof gtag === 'function') gtag('event', name, Object.assign({ send_to: 'G-J68BRDSGJ0' }, params));
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: name }, params));
+    } catch (e) {}
+  }
+  function openCalendar() {
+    gate.hidden = true;
+    embed.style.display = '';
+    embed.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  gate.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || el.name !== 'book_budget') return;
+    track('book_budget', { budget: el.value });
+    if (el.getAttribute('data-tier') === 'high') { if (low) low.hidden = true; openCalendar(); }
+    else if (low) low.hidden = false;
+  });
+  var anyway = gate.querySelector('.sy-book-anyway');
+  if (anyway) anyway.addEventListener('click', function () { track('book_anyway'); openCalendar(); });
+})();
+
 /* Syfrows: the booking calendar, embedded so the visitor never leaves the site.
    The iframe is in the markup rather than built by HubSpot's embed script,
    which was being blocked and left the page empty. This file only does two
