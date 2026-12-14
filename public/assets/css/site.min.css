@@ -893,3 +893,6 @@ html{scroll-behavior:auto!important}
    them. Phones (980px layout shrunk): pill reaches 127px, arrow 150-184px. */
 @media (max-width:991.98px){.footer-bottom{padding-bottom:130px!important}}
 @media (pointer:coarse) and (max-device-width:500px){.footer-bottom{padding-bottom:205px!important}}
+
+/* Pricing: the starting price takes its card's text colour, so it shows on the dark cards too. */
+.sy-price strong{color:inherit}
