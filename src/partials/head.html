@@ -24,7 +24,9 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
          980px width, so text and buttons fill the screen. Tablets and larger
          screens get their real width. -->
     <meta name="viewport" content="width=780">
-    <script>(function(){var w=Math.min(screen.width||0,screen.height||0);if(w>=768){document.querySelector('meta[name="viewport"]').setAttribute('content','width=device-width, initial-scale=1');}})();</script>
+    <script>(function(){var w=Math.min(screen.width||0,screen.height||0);if(w>=768){document.querySelector('meta[name="viewport"]').setAttribute('content','width=device-width, initial-scale=1');}
+/* Phones (and ?phone=1, to preview the phone layout in a desktop browser) get larger type and side-scrolling card rows. */
+if((w>0&&w<768)||/[?&]phone=1/.test(location.search)){document.documentElement.classList.add('sy-phone');}})();</script>
     <meta name="google-adsense-account" content="ca-pub-6380830357321394">
 
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -36,6 +38,6 @@ if(document.readyState==='complete'){later();}else{window.addEventListener('load
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
-    <link rel="stylesheet" href="assets/css/site.min.css?v=55">
+    <link rel="stylesheet" href="assets/css/site.min.css?v=56">
 
 %%SCHEMA%%

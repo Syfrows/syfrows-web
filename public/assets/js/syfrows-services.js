@@ -62,8 +62,9 @@
     btn.appendChild(document.createElement('span'));
     btn.setAttribute('aria-expanded', 'false');
     btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    /* Rebuild the carousel the same way main.js first created it. */
-    if (window.Swiper) {
+    /* The row is plain CSS now (grid on desktop, swipe strip below 992px),
+       so there is no carousel to rebuild. */
+    if (false && window.Swiper) {
       /* These options mirror main.js exactly. If that config changes, change
          it here too, or closing the grid will quietly rebuild a different
          carousel from the one the page started with. */
