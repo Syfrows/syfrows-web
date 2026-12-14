@@ -3437,3 +3437,13 @@ html.sy-phone .footer-widget ul li a,
 html.sy-phone .footer-widget ul li,
 html.sy-phone .footer-widget .fw-title { font-size: 21px; }
 html.sy-phone .copyright-text p, html.sy-phone .footer-bottom p { font-size: 18px; }
+
+/* Layout polish, second pass after checking the preview build. */
+@media (min-width: 1200px) {
+  /* The grey panel's 90px side padding left each service card a narrow
+     text column, so short descriptions ran to four lines. */
+  .services-area-three .services-item-wrap { padding: 60px 48px 50px; }
+  .services-active-sy .services-item-three { padding: 34px 30px; }
+}
+/* "100+ Projects Delivered Since 2021" fits on one line. */
+.counter-area-two .counter-content { max-width: 1000px; }
