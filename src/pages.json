@@ -1,8 +1,8 @@
 {
  "index": {
   "file": "index.html",
-  "title": "Syfrows | Digital Marketing, Web & App Development Agency",
-  "desc": "Syfrows is a premium digital marketing agency for website development, app development, performance marketing, SEO and social media. Serving clients worldwide.",
+  "title": "Syfrows | Web, App & Digital Marketing Agency for Global Brands",
+  "desc": "Websites, apps, SEO and performance marketing for businesses in the US, UK, Canada, Australia and the UAE. Senior team in India, fixed-price milestones, USD pricing.",
   "canon": "https://www.syfrows.com/",
   "active": "home",
   "sub": ""
@@ -188,6 +188,30 @@
   "title": "Ecommerce Performance Marketing Agency, US & UK | Syfrows",
   "desc": "Google and Meta ads for US and UK ecommerce brands, run against contribution margin rather than platform ROAS. Your ad accounts, billed in USD or GBP.",
   "canon": "https://www.syfrows.com/ecommerce-performance-marketing-us-uk",
+  "active": "services",
+  "sub": "performance-marketing.html"
+ },
+ "offshore-web-development-company": {
+  "file": "offshore-web-development-company.html",
+  "title": "Offshore Web Development Company in India | Syfrows",
+  "desc": "Offshore web development for US, UK, Canadian and Australian businesses. Senior team in India, websites from $5,000, fixed-price milestones, code in your accounts.",
+  "canon": "https://www.syfrows.com/offshore-web-development-company",
+  "active": "services",
+  "sub": "website-development.html"
+ },
+ "offshore-app-development-company": {
+  "file": "offshore-app-development-company.html",
+  "title": "Hire App Developers in India: Offshore App Team | Syfrows",
+  "desc": "Hire a senior app team in India for iOS, Android and web apps. Builds from $15,000 in fixed-price milestones, overlapping US and UK hours, code in your name.",
+  "canon": "https://www.syfrows.com/offshore-app-development-company",
+  "active": "services",
+  "sub": "app-development.html"
+ },
+ "outsource-digital-marketing-india": {
+  "file": "outsource-digital-marketing-india.html",
+  "title": "Outsource Digital Marketing to India: SEO & Ads | Syfrows",
+  "desc": "Outsource SEO, Google and Meta ads and LinkedIn marketing to a senior team in India. Retainers from $3,000 a month, your own ad accounts, weekly written reports.",
+  "canon": "https://www.syfrows.com/outsource-digital-marketing-india",
   "active": "services",
   "sub": "performance-marketing.html"
  },

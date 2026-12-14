@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import body from "../content/outsource-digital-marketing-india.html?raw";
+import pages from "../pages.json";
+const m = pages["outsource-digital-marketing-india"];
+---
+<Base title={m.title} desc={m.desc} canon={m.canon} active={m.active} sub={m.sub} withSchema={false}>
+  <Fragment set:html={body} />
+</Base>
