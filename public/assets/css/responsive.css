@@ -3447,3 +3447,16 @@ html.sy-phone .copyright-text p, html.sy-phone .footer-bottom p { font-size: 18p
 }
 /* "100+ Projects Delivered Since 2021" fits on one line. */
 .counter-area-two .counter-content { max-width: 1000px; }
+
+/* Layout polish, third pass. */
+/* The swipe strip of service cards must never widen the page itself. */
+.sy-svc-grid-wrap { overflow: hidden; max-width: 100%; }
+.sy-svc-cards { min-width: 0; max-width: 100%; }
+@media (min-width: 992px) {
+  /* About page: these headings sit in half-width columns and ran to three lines. */
+  .counter-content-three .section-title .title,
+  .success-content .section-title .title { font-size: 44px; line-height: 1.18; }
+}
+/* Phone footer: the small print stays smaller than the links above it. */
+html.sy-phone footer p, html.sy-phone .footer-newsletter p { font-size: 18px; line-height: 1.5; }
+html.sy-phone footer h4 { font-size: 21px; }
