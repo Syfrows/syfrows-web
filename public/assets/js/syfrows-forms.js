@@ -117,6 +117,7 @@
           if (String(res.success) !== "true") throw new Error(res.message || "Failed");
           message(form, isNewsletter ? "Thanks! You're subscribed." : "Thanks! We'll get back to you within 24 hours.", true);
           if (!isNewsletter && data.budget) nextStep(form, data.budget);
+          if (!isNewsletter && window.syfrowsLeadHook) window.syfrowsLeadHook("enquiry", data);
           form.reset();
           window.dataLayer = window.dataLayer || [];
           /* form_name says which form it was (contact page, about page, footer

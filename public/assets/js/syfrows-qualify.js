@@ -230,6 +230,7 @@
           warn.textContent = r.body.message || 'That did not send. Please try again, or email info@syfrows.com and we will pick it up from there.';
           return;
         }
+        if (window.syfrowsLeadHook) window.syfrowsLeadHook('free_audit', data);
         track('generate_lead', { form_type: 'Free audit', form_name: 'free_audit', budget: data.budget || '', goal: data.goal || '', page_path: location.pathname });
         steps.forEach(function (s) { s.classList.remove('is-active'); });
         root.querySelector('.sy-qual-steps').style.display = 'none';

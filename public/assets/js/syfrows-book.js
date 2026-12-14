@@ -77,9 +77,25 @@
   }
   setTimeout(fallback, 12000);
 
-  function booked() {
+  /* Pull the booker's name and email out of HubSpot's message when it carries
+     them, so the follow-up automation can add a deal for the call. HubSpot
+     already sends its own confirmation email, so no reply goes out for these. */
+  function bookingContact(d) {
+    try {
+      var r = d && d.meetingsPayload && d.meetingsPayload.bookingResponse;
+      var c = (r && r.postResponse && r.postResponse.contact) || (r && r.contact) || {};
+      var ev = (r && r.event) || {};
+      if (!c.email) return null;
+      return { email: c.email, name: [c.firstName, c.lastName].filter(Boolean).join(' '),
+               message: ev.dateTime ? 'Call booked for ' + new Date(ev.dateTime).toISOString() : '' };
+    } catch (e) { return null; }
+  }
+
+  function booked(d) {
     if (finished) return;
     finished = true;
+    var who = bookingContact(d);
+    if (who && window.syfrowsLeadHook) window.syfrowsLeadHook('booking', who);
     embed.hidden = true;
     done.hidden = false;
     var ret = document.getElementById('sy-book-return');
@@ -125,7 +141,7 @@
     if (!d) return;
 
     // HubSpot asks the parent to resize the frame as the booking flow moves on.
-    if (d && typeof d === 'object' && d.meetingBookSucceeded === true) return booked();
+    if (d && typeof d === 'object' && d.meetingBookSucceeded === true) return booked(d);
     if (typeof d === 'object') {
       var h = d.meetingsFrameHeight || d.height ||
               (d.meetingBookSucceeded ? null : (d.payload && d.payload.height));
@@ -139,8 +155,8 @@
        any form - it appears nowhere else. */
     try {
       var probe = typeof d === 'string' ? d : JSON.stringify(d);
-      if (/meetingBookSucceeded|bookingSucceeded|bookingResponse|MEETING_BOOKED/i.test(probe)) return booked();
+      if (/meetingBookSucceeded|bookingSucceeded|bookingResponse|MEETING_BOOKED/i.test(probe)) return booked(d);
     } catch (err) {}
-    if (typeof d === 'object' && d.meetingsPayload && d.meetingsPayload.bookingResponse) return booked();
+    if (typeof d === 'object' && d.meetingsPayload && d.meetingsPayload.bookingResponse) return booked(d);
   });
 })();
