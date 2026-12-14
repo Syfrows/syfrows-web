@@ -3460,3 +3460,7 @@ html.sy-phone .copyright-text p, html.sy-phone .footer-bottom p { font-size: 18p
 /* Phone footer: the small print stays smaller than the links above it. */
 html.sy-phone footer p, html.sy-phone .footer-newsletter p { font-size: 18px; line-height: 1.5; }
 html.sy-phone footer h4 { font-size: 21px; }
+
+/* Keep hidden link labels inside their card so the swipe strip can't widen the page */
+.sy-svc-cell, .sy-svc-cards .services-item-four { position: relative; }
+.sy-svc-cards { position: relative; }
