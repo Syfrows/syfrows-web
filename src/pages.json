@@ -31,14 +31,6 @@
   "active": "services",
   "sub": "services-details.html"
  },
- "project-details": {
-  "file": "project-details.html",
-  "title": "Case Studies & Portfolio | Syfrows",
-  "desc": "Selected work by Syfrows: websites, apps, performance campaigns, social media and branding for clients worldwide.",
-  "canon": "https://www.syfrows.com/project-details",
-  "active": "services",
-  "sub": "project-details.html"
- },
  "pricing": {
   "file": "pricing.html",
   "title": "Pricing: Websites, Growth Retainers and App Builds | Syfrows",

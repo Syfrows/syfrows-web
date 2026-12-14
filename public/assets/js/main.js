@@ -612,7 +612,7 @@ if (document.querySelector('.services-active-sy')) {
     pagination: { el: '.services-active-sy .swiper-pagination', clickable: true },
     breakpoints: {
       '992': { slidesPerView: Math.min(3, sCount) },
-      '768': { slidesPerView: Math.min(3, sCount) },
+      '768': { slidesPerView: Math.min(2, sCount) },
       '576': { slidesPerView: Math.min(2, sCount) },
       '0': { slidesPerView: Math.min(2, sCount), spaceBetween: 12 },
     },

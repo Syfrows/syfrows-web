@@ -6034,3 +6034,30 @@ label {
 .slider-drag .swiper-slide {
   cursor: none;
 }
+/* Site-wide consistency (Dec 2026).
+   Buttons keep the wording as written ("Book a Free Strategy Call"), not
+   theme Title Case, and body text is never auto-capitalised. */
+.btn{text-transform:none}
+main p,.agency-content p,.counter-content .info,.success-content p{text-transform:none}
+/* Brand colours: orange for numbers and actions, blue only for heading
+   highlights. The theme gave each counter its own colour. */
+.counter-item-wrap-two .list-wrap li:nth-child(n) .counter-item-two .content .count{color:var(--tg-primary-color)}
+/* Contact form budget and timeline tiles: white with the orange selected
+   state, like the booking form. A theme rule painted every span in this form blue. */
+.inner-contact-form-wrap .sy-choice span{background:#fff}
+.inner-contact-form-wrap .sy-choice input:checked+span{background:#FFF6EE}
+.inner-contact-form-wrap .form-grp input::placeholder,.inner-contact-form-wrap .form-grp textarea::placeholder{color:#6B7280;opacity:1}
+/* Case study tags and numbers match the homepage result cards. */
+.cs-tag,.cs-page .cs-tag{background:#FFF4EA!important;color:#B4530A!important;font-weight:600}
+.cs-page .cs-stat strong{color:#111827!important}
+/* Footer call-to-action: one main button, one outline button, as in the hero. */
+.sy-cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sy-cta-actions .btn,.sy-cta-actions .sy-btn-ghost{margin:0}
+/* Phone and tablet layout (phones now render at 780px wide). */
+@media (max-width:991.98px){
+ .agency-img img{max-width:360px;width:100%}
+ .agency-area .agency-content{margin-top:30px}
+ .footer-newsletter .newsletter-form{flex-wrap:wrap!important}
+ .footer-newsletter input[type=email]{flex:1 1 100%}
+}
+@media (max-width:767.98px){.sy-cta-actions .sy-btn-ghost{width:100%}}

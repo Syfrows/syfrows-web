@@ -20,6 +20,12 @@
   force = true
 
 [[redirects]]
+  from = "/project-details*"
+  to = "/case-studies"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/video-production*"
   to = "/branding-creative"
   status = 301
