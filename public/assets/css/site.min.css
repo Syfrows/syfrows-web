@@ -885,3 +885,11 @@ html{scroll-behavior:auto!important}
 .sy-price-intro p{font-size:17px}
 .sy-price-foot{margin:40px auto 0}
 .sy-price-foot a{color:var(--tg-primary-color);font-weight:600;text-decoration:underline}
+
+/* Footer clearance for the floating WhatsApp pill and scroll-to-top arrow.
+   Both sit fixed at the bottom right, so at the end of the page they covered
+   the copyright line, the policy links and the newsletter row. Extra bottom
+   padding on the last footer strip lets every footer item scroll clear of
+   them. Phones (980px layout shrunk): pill reaches 127px, arrow 150-184px. */
+@media (max-width:991.98px){.footer-bottom{padding-bottom:130px!important}}
+@media (pointer:coarse) and (max-device-width:500px){.footer-bottom{padding-bottom:205px!important}}
