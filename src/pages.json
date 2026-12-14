@@ -20,8 +20,8 @@
   "title": "Contact Syfrows | Book a Free 30-Minute Strategy Call",
   "desc": "Talk to Syfrows about website development, app development, performance marketing, SEO or social media. Serving clients worldwide.",
   "canon": "https://www.syfrows.com/contact",
-  "active": "services",
-  "sub": "contact.html"
+  "active": "",
+  "sub": ""
  },
  "services-details": {
   "file": "services-details.html",
@@ -36,7 +36,7 @@
   "title": "Pricing: Websites, Growth Retainers and App Builds | Syfrows",
   "desc": "Starting prices: websites from $5,000, growth retainers from $3,000 a month, and web app or SaaS builds from $15,000. Fixed-price milestones, invoiced in USD, EUR or INR.",
   "canon": "https://www.syfrows.com/pricing",
-  "active": "services",
+  "active": "work",
   "sub": "pricing.html"
  },
  "lead-generation": {
@@ -100,7 +100,7 @@
   "title": "Blog: Website, App & Digital Marketing Guides | Syfrows",
   "desc": "Practical guides on website and app development costs, Google and Meta ads, SEO and digital growth from the Syfrows team.",
   "canon": "https://www.syfrows.com/blog",
-  "active": "home",
+  "active": "blog",
   "sub": ""
  },
  "free-audit": {
@@ -108,15 +108,15 @@
   "title": "Free Website, SEO & Ads Audit in 48 Hours | Syfrows",
   "desc": "Get a free website, SEO and ads audit from Syfrows within 48 hours. Practical quick wins to get more leads and sales. No obligation.",
   "canon": "https://www.syfrows.com/free-audit",
-  "active": "home",
-  "sub": ""
+  "active": "work",
+  "sub": "free-audit.html"
  },
  "case-studies": {
   "file": "case-studies.html",
   "title": "Case Studies: Social Media, Web & Lead Generation | Syfrows",
   "desc": "Case studies from Syfrows: social media management for a PCB company and Relaxzeal, LinkedIn and website work for a US tech firm, and automated B2B lead generation.",
   "canon": "https://www.syfrows.com/case-studies",
-  "active": "services",
+  "active": "work",
   "sub": "case-studies.html"
  },
  "pay": {
@@ -124,7 +124,7 @@
   "title": "Make a Payment | Syfrows Digital Services Agency",
   "desc": "Pay Syfrows Digital Services Agency securely online via Razorpay: UPI, cards, net banking and international cards.",
   "canon": "https://www.syfrows.com/pay",
-  "active": "home",
+  "active": "",
   "sub": ""
  },
  "privacy-policy": {
@@ -132,7 +132,7 @@
   "title": "Privacy Policy | Syfrows",
   "desc": "How Syfrows Digital Services Agency collects, uses and protects your personal information.",
   "canon": "https://www.syfrows.com/privacy-policy",
-  "active": "home",
+  "active": "",
   "sub": ""
  },
  "terms-and-conditions": {
@@ -140,7 +140,7 @@
   "title": "Terms & Conditions | Syfrows",
   "desc": "Terms and conditions for using syfrows.com and engaging Syfrows Digital Services Agency for digital marketing, web and app development services.",
   "canon": "https://www.syfrows.com/terms-and-conditions",
-  "active": "home",
+  "active": "",
   "sub": ""
  },
  "refund-policy": {
@@ -148,7 +148,7 @@
   "title": "Refund & Cancellation Policy | Syfrows",
   "desc": "Refund and cancellation policy for Syfrows Digital Services Agency services and online payments.",
   "canon": "https://www.syfrows.com/refund-policy",
-  "active": "home",
+  "active": "",
   "sub": ""
  },
  "delivery-policy": {
@@ -156,7 +156,7 @@
   "title": "Service Delivery Policy | Syfrows",
   "desc": "How and when Syfrows Digital Services Agency delivers its digital services. No physical goods are shipped.",
   "canon": "https://www.syfrows.com/delivery-policy",
-  "active": "home",
+  "active": "",
   "sub": ""
  },
  "digital-marketing-agency-pune": {
@@ -172,40 +172,40 @@
   "title": "B2B SaaS Development Agency for US & UK Companies | Syfrows",
   "desc": "Offshore product team for US and UK SaaS companies. Fixed-price milestones, your repository, overlapping working hours and a weekly written update.",
   "canon": "https://www.syfrows.com/b2b-saas-development-agency",
-  "active": "services",
-  "sub": "website-development.html"
+  "active": "global",
+  "sub": "b2b-saas-development-agency.html"
  },
  "ecommerce-performance-marketing-us-uk": {
   "file": "ecommerce-performance-marketing-us-uk.html",
   "title": "Ecommerce Performance Marketing Agency, US & UK | Syfrows",
   "desc": "Google and Meta ads for US and UK ecommerce brands, run against contribution margin rather than platform ROAS. Your ad accounts, billed in USD or GBP.",
   "canon": "https://www.syfrows.com/ecommerce-performance-marketing-us-uk",
-  "active": "services",
-  "sub": "performance-marketing.html"
+  "active": "global",
+  "sub": "ecommerce-performance-marketing-us-uk.html"
  },
  "offshore-web-development-company": {
   "file": "offshore-web-development-company.html",
   "title": "Offshore Web Development Company in India | Syfrows",
   "desc": "Offshore web development for US, UK, Canadian and Australian businesses. Senior team in India, websites from $5,000, fixed-price milestones, code in your accounts.",
   "canon": "https://www.syfrows.com/offshore-web-development-company",
-  "active": "services",
-  "sub": "website-development.html"
+  "active": "global",
+  "sub": "offshore-web-development-company.html"
  },
  "offshore-app-development-company": {
   "file": "offshore-app-development-company.html",
   "title": "Hire App Developers in India: Offshore App Team | Syfrows",
   "desc": "Hire a senior app team in India for iOS, Android and web apps. Builds from $15,000 in fixed-price milestones, overlapping US and UK hours, code in your name.",
   "canon": "https://www.syfrows.com/offshore-app-development-company",
-  "active": "services",
-  "sub": "app-development.html"
+  "active": "global",
+  "sub": "offshore-app-development-company.html"
  },
  "outsource-digital-marketing-india": {
   "file": "outsource-digital-marketing-india.html",
   "title": "Outsource Digital Marketing to India: SEO & Ads | Syfrows",
   "desc": "Outsource SEO, Google and Meta ads and LinkedIn marketing to a senior team in India. Retainers from $3,000 a month, your own ad accounts, weekly written reports.",
   "canon": "https://www.syfrows.com/outsource-digital-marketing-india",
-  "active": "services",
-  "sub": "performance-marketing.html"
+  "active": "global",
+  "sub": "outsource-digital-marketing-india.html"
  },
  "book-a-call": {
   "file": "book-a-call.html",

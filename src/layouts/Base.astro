@@ -20,6 +20,9 @@ const headerHtml = header
   .replace("%%A_home%%", nav("home"))
   .replace("%%A_about%%", nav("about"))
   .replace("%%A_services%%", active === "services" ? "active " : "")
+  .replace("%%A_work%%", active === "work" ? "active " : "")
+  .replace("%%A_global%%", active === "global" ? "active " : "")
+  .replace("%%A_blog%%", nav("blog"))
   .replace(sub ? `<li><a href="${sub}">` : "%%none%%", `<li class="active"><a href="${sub}">`);
 ---
 <!doctype html>
