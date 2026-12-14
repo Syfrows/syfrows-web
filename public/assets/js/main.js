@@ -770,6 +770,18 @@ parallaxMouse();
 /*=============================================
 	=    		Odometer Active  	       =
 =============================================*/
+/* The numbers are written into the page so they show even before (or
+   without) this script. Counters still below the fold are zeroed here, out
+   of sight, so they can roll up when scrolled to; any already on screen keep
+   their number rather than flashing to 0. */
+$('.odometer').each(function () {
+	var r = this.getBoundingClientRect();
+	if (window.Odometer && r.top > (window.innerHeight || 0)) {
+		try { this.odometer = new window.Odometer({ el: this, value: 0, duration: 1800 }); } catch (err) { this.odometer = null; }
+	} else {
+		this.syShown = true;
+	}
+});
 $('.odometer').appear(function (e) {
 	var odo = $(".odometer");
 	odo.each(function () {
@@ -779,6 +791,7 @@ $('.odometer').appear(function (e) {
 		   time this file runs and the elements are never wrapped. Writing the
 		   number straight in then printed it with no roll. Creating the
 		   instance here and updating through it restores the count-up. */
+		if (this.syShown) return;
 		if (!this.odometer && window.Odometer) {
 			try {
 				this.odometer = new window.Odometer({ el: this, value: 0, duration: 1800 });

@@ -119,8 +119,12 @@
           if (!isNewsletter && data.budget) nextStep(form, data.budget);
           form.reset();
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: isNewsletter ? "sign_up" : "generate_lead", form_type: data.form_type });
-          if (window.syfrowsTrack) window.syfrowsTrack(isNewsletter ? "sign_up" : "generate_lead", { form_type: data.form_type, page_path: location.pathname });
+          /* form_name says which form it was (contact page, about page, footer
+             newsletter), so GA4 can split leads by form as well as by page. */
+          var formName = isNewsletter ? "newsletter" :
+            "enquiry_" + ((location.pathname.replace(/^\/+|\.html$|\/+$/g, "") || "home").replace(/[^a-z0-9]+/gi, "_"));
+          window.dataLayer.push({ event: isNewsletter ? "sign_up" : "generate_lead", form_type: data.form_type, form_name: formName });
+          if (window.syfrowsTrack) window.syfrowsTrack(isNewsletter ? "sign_up" : "generate_lead", { form_type: data.form_type, form_name: formName, budget: data.budget || "", page_path: location.pathname });
         })
         .catch(function () {
           message(form, "Something went wrong. Please email info@syfrows.com or call +91 7588071530.", false);

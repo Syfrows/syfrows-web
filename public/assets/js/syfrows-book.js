@@ -108,7 +108,7 @@
     });
     try {
       if (typeof gtag === 'function') {
-        gtag('event', 'book_call_completed', { send_to: 'G-J68BRDSGJ0' });
+        gtag('event', 'book_call_completed', { send_to: 'G-J68BRDSGJ0', page_path: location.pathname });
       }
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'book_call_completed' });

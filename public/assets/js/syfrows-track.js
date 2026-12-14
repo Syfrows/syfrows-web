@@ -15,7 +15,11 @@
     var label = (a.textContent || "").trim().slice(0, 60);
     var where = a.closest("header") ? "header" : a.closest("footer") ? "footer" : a.closest(".mobile-menu,.tgmobile__menu") ? "mobile_menu" : "page";
     var p = { link_text: label, link_url: href, placement: where, page_path: location.pathname };
-    if (/wa\.me|whatsapp/i.test(href)) send("whatsapp_click", p);
+    /* The floating chat pill only opens a short form; syfrows-qualify.js sends
+       whatsapp_click when that form actually hands over to WhatsApp. Counting
+       the pill here as well made one chat look like two. */
+    if (a.classList.contains("sy-chat")) send("whatsapp_open", p);
+    else if (/wa\.me|whatsapp/i.test(href)) send("whatsapp_click", p);
     else if (/meetings[^/]*\.hubspot\.com/i.test(href)) send("book_call_click", p);
     else if (/(^|\/)pay(\.html)?($|[?#])/i.test(href)) send("pay_click", p);
     else if (/^tel:/i.test(href)) send("phone_click", p);

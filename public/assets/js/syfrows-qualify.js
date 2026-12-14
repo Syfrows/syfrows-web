@@ -230,7 +230,7 @@
           warn.textContent = r.body.message || 'That did not send. Please try again, or email info@syfrows.com and we will pick it up from there.';
           return;
         }
-        track('generate_lead', { budget: data.budget || '', goal: data.goal || '' });
+        track('generate_lead', { form_type: 'Free audit', form_name: 'free_audit', budget: data.budget || '', goal: data.goal || '', page_path: location.pathname });
         steps.forEach(function (s) { s.classList.remove('is-active'); });
         root.querySelector('.sy-qual-steps').style.display = 'none';
         done.hidden = false;
@@ -296,7 +296,7 @@
     if (!name || !svc) return;
     var msg = 'Hi Syfrows, this is ' + name + '. I would like to talk about ' + svc.toLowerCase() + '.';
     try {
-      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { send_to: 'G-J68BRDSGJ0', service: svc });
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { send_to: 'G-J68BRDSGJ0', service: svc, placement: 'chat_widget', page_path: location.pathname });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'whatsapp_click', service: svc });
     } catch (err) {}

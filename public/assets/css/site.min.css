@@ -926,3 +926,5 @@ main p,.agency-content p,.counter-content .info,.success-content p{text-transfor
 @media (max-width:767.98px){.sy-cta-actions .sy-btn-ghost{width:100%}}
 /* Desktop menu: three dropdowns plus About Us and Blog fit on one line beside the button on laptop widths. */
 @media (min-width:992px) and (max-width:1399.98px){.navbar-wrap>ul>li>a{padding-left:10px!important;padding-right:10px!important;font-size:15px}.navbar-wrap>ul>li.menu-item-has-children>a::after{margin-left:6px}}
+
+.sy-h3d-live.sy-h3d-example{color:#64748B;background:#F1F5F9;border-radius:999px;padding:3px 9px;letter-spacing:.4px}
