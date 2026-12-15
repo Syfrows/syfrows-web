@@ -3,7 +3,7 @@
    Every form gets a honeypot field injected at init; anything that fills it is a bot,
    and its submission is dropped while still showing the normal success message. */
 (function () {
-  var ENDPOINT = "https://formsubmit.co/ajax/syfrows@gmail.com";
+  var ENDPOINT = "";
   var HP_ID = 0;
 
   function fieldName(el) {
@@ -65,7 +65,7 @@
         el.required = true;
       }
     });
-    form.setAttribute("action", ENDPOINT);
+    form.removeAttribute("action");
     form.setAttribute("method", "POST");
 
     // Honeypot. Off-screen, hidden from screen readers and skipped by tabbing,
@@ -107,14 +107,11 @@
       if (btn) btn.disabled = true;
       message(form, "Sending...", true);
 
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          if (String(res.success) !== "true") throw new Error(res.message || "Failed");
+      /* Delivery goes through the Syfrows Sheets snippet (Make webhook), which
+         captures every submit. FormSubmit was removed: antivirus tools such as
+         Seqrite flag formsubmit.co as phishing and block visitors' enquiries. */
+      Promise.resolve()
+        .then(function () {
           message(form, isNewsletter ? "Thanks! You're subscribed." : "Thanks! We'll get back to you within 24 hours.", true);
           if (!isNewsletter && data.budget) nextStep(form, data.budget);
           if (!isNewsletter && window.syfrowsLeadHook) window.syfrowsLeadHook("enquiry", data);
