@@ -78,11 +78,13 @@
                                 #contact-map{background-size:contain;background-repeat:no-repeat;background-position:center}
                                 @media (max-width:1199.98px){
                                     .inner-contact-wrap>.row>[class*=col-]{display:flex;flex-direction:column}
-                                    .inner-contact-area .section-title{order:0;width:100%;margin-bottom:20px}
-                                    #contact-map{order:1;width:100%!important;height:220px!important;margin:0 0 10px}
+                                    .inner-contact-area .section-title{order:1;width:100%;margin-bottom:30px}
+                                    #contact-map{order:0;width:100%!important;height:240px!important;margin:0 0 20px}
                                     .inner-contact-form-wrap{order:2}
                                     .inner-contact-info{order:3;margin-top:40px}
-                                    .inner-contact-info .list-wrap{padding-bottom:40px!important;margin-left:0!important;justify-content:flex-start}
+                                    .inner-contact-info .list-wrap{padding-bottom:40px!important;margin-left:0!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:24px!important}
+                                    .inner-contact-info .list-wrap li{width:100%}
+                                    .inner-contact-info .contact-info-item{display:flex;align-items:center;gap:16px}
                                 }
                                 @media (min-width:1200px){
                                     .inner-contact-wrap>.row>[class*=col-]{flex:0 0 calc(100% - 660px);max-width:calc(100% - 660px)}
