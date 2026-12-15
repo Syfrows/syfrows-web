@@ -30,7 +30,7 @@
                                 <h2 class="title">Tell us about <span>your project</span></h2>
                             </div>
                             <div  class="inner-contact-form-wrap">
-                                <form class="contact-form" action="https://formsubmit.co/syfrows@gmail.com" method="POST">
+                                <form class="contact-form" method="POST">
                                 
                                     
                                     <div class="form-grp">
@@ -73,9 +73,23 @@
                                     <button type="submit" class="btn">Send Message <span></span></button>
                                 </form>
                             </div>
-                            <div id="contact-map" style="background-image: url('contact\ us\ img.png');">
-
+                            <div id="contact-map" class="sy-contact-visual" aria-hidden="true">
+                                <div class="sy-cv-inner">
+                                    <span class="sy-cv-dot"></span>
+                                    <strong>Working with clients worldwide</strong>
+                                    <span>US &middot; UK &middot; Europe &middot; Australia &middot; Middle East &middot; India</span>
+                                    <span class="sy-cv-meta">Reply within 24 hours</span>
+                                </div>
                             </div>
+                            <style>
+                                #contact-map.sy-contact-visual{background:linear-gradient(135deg,#FFF2E4 0%,#FFE1C4 55%,#F89E52 140%);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:20px}
+                                .sy-cv-inner{display:flex;flex-direction:column;gap:10px;padding:30px;max-width:420px}
+                                .sy-cv-inner strong{font-size:26px;line-height:1.25;color:#0B0B0B}
+                                .sy-cv-inner span{color:#444;font-size:16px}
+                                .sy-cv-inner .sy-cv-meta{color:#F26F3B;font-weight:600}
+                                .sy-cv-dot{width:56px;height:56px;border-radius:50%;margin:0 auto 6px;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#F89E52 19% 100%);box-shadow:0 10px 30px rgba(248,158,82,.45)}
+                                @media (min-width:1200px){.inner-contact-area .inner-contact-wrap{padding-bottom:280px}}
+                            </style>
                             <div class="inner-contact-info">
                                 <ul class="list-wrap">
                                     <li>
