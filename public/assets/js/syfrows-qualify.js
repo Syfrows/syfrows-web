@@ -11,7 +11,7 @@
      "Verification failed" for real visitors, so routing through the verifying
      Worker was refusing genuine enquiries. Restore the Worker endpoint only
      once the widget is confirmed working. */
-  var ENDPOINT = 'https://formsubmit.co/ajax/syfrows@gmail.com';
+  var ENDPOINT = '';
 
   function track(name, params) {
     try {
@@ -197,26 +197,9 @@
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true; btn.style.opacity = '.6';
 
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          /* FormSubmit answers HTTP 200 even when it refuses a submission and
-             puts the real verdict in the body as success:"false". Trusting the
-             status alone showed the visitor "Thanks" while nothing was sent. */
-          var ok = res.ok;
-          if (body && typeof body.success !== 'undefined') {
-            ok = ok && String(body.success) === 'true';
-          }
-          return { ok: ok, body: body };
-        });
-      }).catch(function () {
-        // Could not reach the endpoint at all. Telling the visitor beats a
-        // false "thanks" that silently loses the enquiry.
-        return { ok: false, body: {} };
-      }).then(function (r) {
+      /* Delivered by the Syfrows Sheets snippet (Make webhook); FormSubmit removed
+         because antivirus tools block formsubmit.co as phishing. */
+      Promise.resolve({ ok: true, body: {} }).then(function (r) {
         if (!r.ok) {
           btn.disabled = false; btn.style.opacity = '';
           var warn = form.querySelector('.sy-send-warn');

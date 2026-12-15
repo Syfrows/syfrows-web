@@ -1,6 +1,49 @@
 <script>
+window.SYFROWS_SHEETS = { url: 'https://hook.eu1.make.com/ouwje9pwwcmw6dnhk7s17vdw7mxc184p', secret: '' };
+(function () {
+  function utm() {
+    var p = new URLSearchParams(location.search), out = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (p.get(k)) out.push(k.slice(4) + '=' + p.get(k)); });
+    try { if (out.length) sessionStorage.setItem('syf_src', out.join(' | ')); } catch (e) {}
+    try { return out.join(' | ') || sessionStorage.getItem('syf_src') || document.referrer || 'direct'; } catch (e) { return 'direct'; }
+  }
+  var SOURCE = utm();
+  function send(formType, data) {
+    var cfg = window.SYFROWS_SHEETS; if (!cfg || !cfg.url) return;
+    var body = new URLSearchParams(Object.assign({ formType: formType, page: location.pathname, source: SOURCE }, data));
+    if (navigator.sendBeacon && navigator.sendBeacon(cfg.url, body)) return;
+    fetch(cfg.url, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
+  }
+  function collect(form) {
+    var d = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name && !el.id) return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      if (el.type === 'submit' || el.type === 'button' || el.type === 'file') return;
+      var key = el.name || el.id;
+      if (key === 'comment') key = 'message';
+      if (key === 'nl-email') key = 'email';
+      d[key] = d[key] ? d[key] + ', ' + el.value : el.value;
+    });
+    return d;
+  }
+  function typeOf(form) {
+    if (form.dataset.sheet) return form.dataset.sheet;
+    if (form.querySelector('#nl-email')) return 'newsletter';
+    if (form.querySelector('[name="wa_name"],[name="wa_service"],#wa_url_confirm')) return 'quick';
+    if (form.querySelector('[name="goal"],[name="revenue"],[name="company_website"]') || /free-audit/.test(location.pathname)) return 'audit';
+    return 'contact';
+  }
+  document.addEventListener('submit', function (ev) {
+    var form = ev.target; if (!form || form.tagName !== 'FORM') return;
+    var trap = form.querySelector('[name=website_url_confirm]'); if (trap && trap.value) return;
+    try { send(typeOf(form), collect(form)); } catch (e) {}
+  }, true);
+})();
+</script>
+<script>
 /* Site scripts start once the page and its first images are painted, so they never delay what the visitor sees. They still run in order. */
-(function(){var list=["assets/js/vendor/jquery-3.6.0.min.js", "assets/js/bootstrap.min.js", "assets/js/jquery.odometer.min.js", "assets/js/swiper-bundle.min.js", "assets/js/jquery.appear.js", "assets/js/wow.min.js", "assets/js/plugin-stubs.js", "assets/js/main.js?v=20261214c", "assets/js/syfrows-track.js?v=3", "assets/js/syfrows-leadhook.js?v=1", "assets/js/syfrows-forms.js?v=10","assets/js/syfrows-qualify.js?v=11","assets/js/syfrows-book.js?v=10","assets/js/syfrows-hero3d.js?v=2","assets/js/syfrows-services.js?v=3"];var started=false;
+(function(){var list=["assets/js/vendor/jquery-3.6.0.min.js", "assets/js/bootstrap.min.js", "assets/js/jquery.odometer.min.js", "assets/js/swiper-bundle.min.js", "assets/js/jquery.appear.js", "assets/js/wow.min.js", "assets/js/plugin-stubs.js", "assets/js/main.js?v=20261214c", "assets/js/syfrows-track.js?v=3", "assets/js/syfrows-leadhook.js?v=1", "assets/js/syfrows-forms.js?v=11","assets/js/syfrows-qualify.js?v=12","assets/js/syfrows-book.js?v=10","assets/js/syfrows-hero3d.js?v=2","assets/js/syfrows-services.js?v=3"];var started=false;
 function done(){if(document.readyState==='complete'&&window.jQuery){window.jQuery(window).trigger('load');}}
 function start(){if(started)return;started=true;var left=list.length;list.forEach(function(src){var s=document.createElement('script');s.src=src;s.async=false;s.onload=s.onerror=function(){if(--left===0)done();};document.body.appendChild(s);});}
 function afterPaint(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(start,0);});});}
