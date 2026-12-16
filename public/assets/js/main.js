@@ -583,6 +583,9 @@ if (document.querySelector('.sy-global-active')) {
   });
 }
 
+/* Phones are laid out 780px wide (see head.html), which lands in the tablet
+   breakpoint; they show one card at a time plus a peek of the next. */
+var syPhone = document.documentElement.classList.contains('sy-phone');
 if (document.querySelector('.cases-active-sy')) {
   var cCount = document.querySelectorAll('.cases-active-sy .swiper-slide').length;
   new Swiper('.cases-active-sy', {
@@ -595,14 +598,17 @@ if (document.querySelector('.cases-active-sy')) {
     pagination: { el: '.cases-active-sy .swiper-pagination', clickable: true },
     breakpoints: {
       '992': { slidesPerView: Math.min(3, cCount) },
-      '768': { slidesPerView: Math.min(2, cCount) },
+      '768': { slidesPerView: syPhone ? 1.15 : Math.min(2, cCount), spaceBetween: syPhone ? 20 : 24 },
       '576': { slidesPerView: Math.min(2, cCount) },
       '0': { slidesPerView: 1 },
     },
   });
 }
 
-if (document.querySelector('.services-active-sy')) {
+/* Home services: no carousel any more. CSS shows all six as a grid on
+   desktop and as a swipeable strip on phones and tablets (responsive.css,
+   "Layout polish"), so nothing is hidden behind dots or autoplay. */
+if (false && document.querySelector('.services-active-sy')) {
   var sCount = document.querySelectorAll('.services-active-sy .swiper-slide').length;
   new Swiper('.services-active-sy', {
     loop: sCount > 3,

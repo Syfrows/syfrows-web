@@ -3291,3 +3291,176 @@ html{scroll-behavior:auto!important}
 
 /* Pricing: the starting price takes its card's text colour, so it shows on the dark cards too. */
 .sy-price strong{color:inherit}
+
+/* =========================================================================
+   Layout polish (Dec 2026)
+   Asked for: use the full screen on desktop, stop headings and sentences
+   breaking over two or three short lines, show service tiles in fuller rows
+   on desktop and as side-scrolling strips on phones, and make the phone view
+   read as comfortably as the desktop one.
+   ========================================================================= */
+
+/* ---- Wider frame on large screens ---------------------------------------
+   The frame stopped at 1320px, so on a 1920px monitor almost a third of the
+   screen was empty margin. It now grows with the screen, still leaving a
+   comfortable margin either side. Header, sections and footer share it. */
+@media (min-width: 1600px) { .container { max-width: 1440px; } }
+@media (min-width: 1800px) { .container { max-width: 1520px; } }
+
+/* ---- Even line breaks ----------------------------------------------------
+   Headings break into lines of similar length instead of leaving one or two
+   words alone on the last line, and paragraphs avoid a single-word last
+   line. Browsers without support simply wrap as before. */
+h1, h2, h3, h4, .title { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* The theme Title-Cases a dozen paragraph styles ("We Plan, Build And Run
+   The Pieces..."). Copy is written in sentence case, so it is shown that way
+   on every screen size, not just below 992px. */
+p, li, p *, li * { text-transform: none !important; }
+
+/* Intro text under a centred heading keeps a readable line length even
+   though the heading now has the full row to itself. */
+.section-title.text-center > p { max-width: 780px; margin-left: auto; margin-right: auto; }
+.inner-services-area-two .section-title p { width: auto; }
+@media (min-width: 992px) {
+  /* Long headings in half-width columns ran to three lines at 55px. */
+  .agency-content .section-title .title,
+  .company-content > .title { font-size: 44px; line-height: 1.18; }
+}
+
+/* ---- Home: all six services at once on desktop ---------------------------
+   The carousel showed three services with dots and autoplay, so half of what
+   the agency does was hidden. On desktop they now sit in a 3 x 2 grid, and
+   "Explore All Services" is no longer needed there. */
+.services-active-sy .swiper-wrapper { box-sizing: border-box; }
+@media (min-width: 992px) {
+  .services-active-sy .swiper-wrapper { display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+    transform: none !important; height: auto; }
+  .services-active-sy .swiper-slide { width: auto !important; height: auto;
+    margin: 0 !important; }
+  .services-active-sy .swiper-pagination,
+  #sy-svc-toggle { display: none !important; }
+}
+/* Below 992px (phones and tablets) the same six are a strip you swipe
+   sideways: two cards and the edge of the third are in view, which shows
+   there is more. */
+@media (max-width: 991.98px) {
+  .services-active-sy .swiper-wrapper { display: flex; gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; transform: none !important;
+    padding-bottom: 16px; scrollbar-width: thin; }
+  .services-active-sy .swiper-slide { flex: 0 0 44%; width: auto !important;
+    height: auto; margin: 0 !important; scroll-snap-align: start; }
+  .services-active-sy .swiper-pagination { display: none !important; }
+}
+
+/* ---- Service card grids (Services and About pages) -----------------------
+   Seven real services, four to a row on desktop with the last row centred,
+   each linking to its own page. Phones and tablets get a swipe strip. */
+.sy-svc-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.sy-svc-cell { flex: 0 0 calc((100% - 72px) / 4); display: flex; }
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .sy-svc-cell { flex-basis: calc((100% - 48px) / 3); }
+}
+.sy-svc-cards .services-item-four { width: 100%; margin: 0; background: #fff;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 36px 26px 30px; transition: box-shadow .3s ease, border-color .3s ease; }
+.sy-svc-cards .services-item-four:hover { border-color: #fde3c8;
+  box-shadow: 0 14px 34px rgba(17, 24, 39, .07); }
+.sy-svc-cards .services-icon-four { margin-bottom: 24px; }
+.sy-svc-cards .services-content-four { display: flex; flex-direction: column; flex: 1; }
+.sy-svc-cards .services-content-four .title { font-size: 21px; line-height: 1.3; margin-bottom: 10px; }
+.sy-svc-cards .services-content-four .title a { color: #111827; }
+.sy-svc-cards .services-content-four p { margin-bottom: 18px; opacity: .85; }
+.sy-svc-cards .link-btn { margin-top: auto; justify-content: center; gap: 6px;
+  color: var(--tg-primary-color); font-weight: 600; }
+.sy-svc-cell:nth-child(2) .services-icon-four { background: #EBF5FF; }
+.sy-svc-cell:nth-child(3) .services-icon-four { background: #F2F0FD; }
+.sy-svc-cell:nth-child(4) .services-icon-four { background: #FFF8E4; }
+.sy-svc-cell:nth-child(5) .services-icon-four { background: #FFF4E4; }
+.sy-svc-cell:nth-child(6) .services-icon-four { background: #EBF0FF; }
+.sy-svc-cell:nth-child(7) .services-icon-four { background: #FDF0F2; }
+@media (max-width: 991.98px) {
+  .sy-svc-cards { flex-wrap: nowrap; justify-content: flex-start; gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; padding-bottom: 16px; scrollbar-width: thin; }
+  .sy-svc-cell { flex: 0 0 44%; scroll-snap-align: start; }
+}
+
+/* ---- Service pages: use the width ---------------------------------------
+   The seven service pages were one narrow column. The column is wider now:
+   the "What's included" and "How we work" lists sit two to a row, while
+   running text keeps a readable line length. */
+@media (min-width: 992px) {
+  .svc-wide .company-list .list-wrap { display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; }
+  .svc-wide .company-list .list-wrap li { margin-bottom: 0; }
+  .svc-wide .company-content > p,
+  .svc-wide .company-content > h3 { max-width: 880px; }
+}
+
+/* ---- Phones --------------------------------------------------------------
+   Phones lay the page out 780px wide and shrink it to fit, so the theme's
+   16px text was showing at about 8px. html.sy-phone (set in head.html for
+   screens under 768px) raises type and tap targets so the text fills the
+   screen and reads at a normal size. Tablets keep their own sizes. */
+html.sy-phone body, html.sy-phone p, html.sy-phone li { font-size: 22px; line-height: 1.6; }
+html.sy-phone .section-title .title,
+html.sy-phone .section-title.title-style-two .title { font-size: 50px; line-height: 1.18; }
+html.sy-phone .section-title .sub-title { font-size: 20px; }
+html.sy-phone .breadcrumb-content .title { font-size: 54px; line-height: 1.15; }
+html.sy-phone .slider-content .title { font-size: 52px; line-height: 1.14; }
+html.sy-phone .slider-content p { font-size: 23px; }
+html.sy-phone .company-content .title,
+html.sy-phone .svc-page .company-content h2 { font-size: 36px !important; line-height: 1.25; }
+html.sy-phone .svc-page .company-content h3 { font-size: 27px !important; line-height: 1.3; }
+html.sy-phone .company-list .list-wrap li { font-size: 22px; }
+html.sy-phone .company-list .list-wrap li img { width: 30px; flex-basis: 30px; margin-top: 4px; }
+html.sy-phone main .btn { font-size: 19px; padding: 20px 30px; }
+html.sy-phone main .link-btn { font-size: 20px; }
+/* Cards in the swipe strips */
+html.sy-phone .services-item-three .title,
+html.sy-phone .services-content-four .title { font-size: 27px; line-height: 1.25; }
+html.sy-phone .services-item-three p,
+html.sy-phone .services-content-four p { font-size: 20px; line-height: 1.5; }
+html.sy-phone .services-active-sy .swiper-slide,
+html.sy-phone .sy-svc-cell { flex-basis: 62%; }
+html.sy-phone .sy-case-name { font-size: 30px; }
+html.sy-phone .sy-case-tag { font-size: 17px; }
+html.sy-phone .sy-case-stat strong { font-size: 34px; }
+html.sy-phone .sy-case-stat span { font-size: 19px; }
+html.sy-phone .testimonial-content-three p { font-size: 21px; }
+/* Footer links and contact lines */
+html.sy-phone .footer-widget ul li a,
+html.sy-phone .footer-widget ul li,
+html.sy-phone .footer-widget .fw-title { font-size: 21px; }
+html.sy-phone .copyright-text p, html.sy-phone .footer-bottom p { font-size: 18px; }
+
+/* Layout polish, second pass after checking the preview build. */
+@media (min-width: 1200px) {
+  /* The grey panel's 90px side padding left each service card a narrow
+     text column, so short descriptions ran to four lines. */
+  .services-area-three .services-item-wrap { padding: 60px 48px 50px; }
+  .services-active-sy .services-item-three { padding: 34px 30px; }
+}
+/* "100+ Projects Delivered Since 2021" fits on one line. */
+.counter-area-two .counter-content { max-width: 1000px; }
+
+/* Layout polish, third pass. */
+/* The swipe strip of service cards must never widen the page itself. */
+.sy-svc-grid-wrap { overflow: hidden; max-width: 100%; }
+.sy-svc-cards { min-width: 0; max-width: 100%; }
+@media (min-width: 992px) {
+  /* About page: these headings sit in half-width columns and ran to three lines. */
+  .counter-content-three .section-title .title,
+  .success-content .section-title .title { font-size: 44px; line-height: 1.18; }
+}
+/* Phone footer: the small print stays smaller than the links above it. */
+html.sy-phone footer p, html.sy-phone .footer-newsletter p { font-size: 18px; line-height: 1.5; }
+html.sy-phone footer h4 { font-size: 21px; }
+
+/* Keep hidden link labels inside their card so the swipe strip can't widen the page */
+.sy-svc-cell, .sy-svc-cards .services-item-four { position: relative; }
+.sy-svc-cards { position: relative; }
