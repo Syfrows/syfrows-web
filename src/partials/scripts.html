@@ -55,3 +55,5 @@ if(document.readyState==='complete'){afterPaint();}else{window.addEventListener(
 ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,load,{once:true,passive:true});});
 addEventListener('load',function(){setTimeout(load,5000);});})();
 </script>
+
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"160d1fce3167faff7aceb3dfd801e67"})});</script>
